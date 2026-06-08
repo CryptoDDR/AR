@@ -1,0 +1,1117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:blog.pageTitle/></title>
+  <script src='https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'/>
+  <link href='https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap' rel='stylesheet'/>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+  <b:skin><![CDATA[
+    .font-serif-luxury { font-family: 'Playfair Display', Georgia, serif; }
+    .font-cursive { font-family: 'Great Vibes', cursive; }
+    .font-sans-modern { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    :root { --maroon-deep: #5D0E1A; --maroon-light: #800020; --gold-bright: #D4AF37; --gold-dark: #AA7C11; --cream-warm: #FCFBF7; --charcoal: #2D2D2D; }
+    body { background-color: var(--cream-warm); color: var(--charcoal); overflow-x: hidden; margin: 0; padding: 0; }
+    .navbar, .navbar-outer, #navbar-iframe { display: none !important; }
+    .blog-pager, .post-footer, .comments, .sidebar, .widget { display: none !important; }
+    .text-gold-gradient { background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bg-gold-button { background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%); transition: all 0.3s ease; }
+    .bg-gold-button:hover { background: linear-gradient(135deg, #AA7C11 0%, #8A640F 100%); box-shadow: 0 4px 15px rgba(170, 124, 17, 0.4); }
+    .bg-maroon-gradient { background: linear-gradient(135deg, #4A0A13 0%, #5D0E1A 50%, #2E050A 100%); }
+    .parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+    @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spin-slow 25s linear infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream-warm); }
+    ::-webkit-scrollbar-thumb { background: var(--maroon-light); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+    .content-outer, .content-area, .main-inner, .region-inner { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  ]]></b:skin>
+</head>
+<body class='font-sans-modern antialiased'>
+<div id='wedding-microsite'>
+  <div class='fixed bottom-6 left-6 z-50 flex items-center gap-3'>
+    <button class='music-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-maroon-gradient border border-gold-bright flex items-center justify-center text-gold-bright shadow-2xl cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 relative group'>
+      <span class='absolute inset-0.5 rounded-full border border-dashed border-gold-bright/30 animate-spin-slow group-hover:scale-105'/>
+      <i class='fa-solid fa-music text-lg md:text-xl music-icon'/>
+    </button>
+    <div class='bg-white/95 backdrop-blur border border-gold-bright/40 px-3 py-1 rounded-full text-xs font-medium text-amber-950 shadow-md music-indicator' style='opacity: 0; transform: translateX(-10px); transition: all 0.5s;'>
+      <span class='flex gap-0.5 items-end h-3'>
+        <span class='w-0.5 bg-rose-700 animate-[bounce_0.8s_infinite]'/>
+        <span class='w-0.5 h-3 bg-rose-700 animate-[bounce_0.5s_infinite_0.15s]'/>
+        <span class='w-0.5 h-2 bg-rose-700 animate-[bounce_0.7s_infinite_0.3s]'/>
+      </span>
+      <span>Seetha Kalyana Vaibhogame playing</span>
+    </div>
+    <div id='youtube-audio-wrapper' style='position:absolute; width:1px; height:1px; overflow:hidden; left:-9999px; top:auto;'>
+      <div id='youtube-audio-player'/>
+    </div>
+  </div>
+  <header class='relative h-screen w-full flex flex-col items-center justify-center text-center overflow-hidden parallax-bg' style='background-image: linear-gradient(rgba(46, 5, 10, 0.4), rgba(46, 5, 10, 0.75)), url(&quot;https://upload.wikimedia.org/wikipedia/commons/b/b3/Aerial_view_of_Sri_Rangam_temple_near_Tiruchirapalli_2.jpg&quot;);'>
+    <canvas class='absolute inset-0 pointer-events-none z-10' id='petals-canvas'/>
+    <div class='absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] max-w-[600px] opacity-10 pointer-events-none animate-spin-slow z-0'>
+      <svg class='w-full h-full fill-none stroke-amber-200 stroke-[0.5]' viewBox='0 0 100 100'>
+        <circle cx='50' cy='50' r='48'/><circle cx='50' cy='50' r='38'/><circle cx='50' cy='50' r='28'/>
+        <path d='M 50,2 L 50,98 M 2,50 L 98,50 M 16,16 L 84,84 M 16,84 L 84,16'/>
+      </svg>
+    </div>
+    <div class='absolute top-20 left-0 right-0 flex justify-center items-center gap-4 z-20 px-4'>
+      <div class='h-0.5 bg-gradient-to-r from-transparent via-gold-bright to-transparent w-24'/>
+      <i class='fa-solid fa-om text-gold-bright text-lg animate-pulse'/>
+      <div class='h-0.5 bg-gradient-to-l from-transparent via-gold-bright to-transparent w-24'/>
+    </div>
+    <div class='relative z-20 max-w-4xl px-4 flex flex-col justify-center items-center pt-4 md:pt-14'><br/>
+      <span class='text-white text-base md:text-xl font-medium tracking-[0.25em] uppercase mb-4 pt-3 md:pt-4 opacity-90 drop-shadow-md'>With Blessings of Lord Ranganatha</span>
+      <h2 class='font-cursive text-gold-gradient text-5xl md:text-8xl pt-6 md:pt-8 mb-2 leading-tight drop-shadow-lg font-bold'>Ram &amp; Arathi</h2>
+      <div class='flex justify-center items-center gap-3 my-4'>
+        <div class='h-0.5 bg-gold-bright/60 w-8 md:w-16'/>
+        <span class='font-serif-luxury text-amber-200 text-sm md:text-lg tracking-widest font-semibold uppercase'>Wedding Invitation</span>
+        <div class='h-0.5 bg-gold-bright/60 w-8 md:w-16'/>
+      </div>
+      <p class='font-serif-luxury text-stone-100 text-sm md:text-xl max-w-2xl mt-2 leading-relaxed opacity-95 text-center px-2'>Join us in Trichy as we unite in holy matrimony.</p>
+      <div class='mt-10 mb-8 bg-black/40 backdrop-blur-md rounded-2xl p-6 border border-gold-bright/30 max-w-md w-full mx-auto shadow-2xl'>
+        <p class='text-amber-200 font-serif-luxury uppercase tracking-widest text-xs font-semibold mb-4'>Auspicious Moment Arriving In</p>
+        <div class='grid grid-cols-4 gap-4 text-center'>
+          <div><span class='block font-serif-luxury text-3xl md:text-4xl text-white font-bold tracking-tight countdown-days'>00</span><span class='text-[10px] md:text-xs text-amber-100 uppercase tracking-widest font-semibold mt-1 block'>Days</span></div>
+          <div><span class='block font-serif-luxury text-3xl md:text-4xl text-white font-bold tracking-tight countdown-hours'>00</span><span class='text-[10px] md:text-xs text-amber-100 uppercase tracking-widest font-semibold mt-1 block'>Hours</span></div>
+          <div><span class='block font-serif-luxury text-3xl md:text-4xl text-white font-bold tracking-tight countdown-minutes'>00</span><span class='text-[10px] md:text-xs text-amber-100 uppercase tracking-widest font-semibold mt-1 block'>Mins</span></div>
+          <div><span class='block font-serif-luxury text-3xl md:text-4xl text-white font-bold tracking-tight text-amber-400 countdown-seconds'>00</span><span class='text-[10px] md:text-xs text-amber-100 uppercase tracking-widest font-semibold mt-1 block'>Secs</span></div>
+        </div>
+      </div>
+      <div class='flex flex-wrap gap-4 justify-center items-center mt-2 z-30'>
+        <a class='bg-gold-button text-maroon-deep font-bold px-8 py-3 rounded-full text-sm md:text-base tracking-wider uppercase shadow-xl hover:scale-105 active:scale-95 transition-all duration-300' href='#rsvp-section'><i class='fa-regular fa-envelope mr-2'/> RSVP Now</a>
+        <a class='bg-transparent border-2 border-white hover:border-gold-bright text-white hover:text-gold-bright font-bold px-8 py-3 rounded-full text-sm md:text-base tracking-wider uppercase backdrop-blur-sm transition-all duration-300' href='#venue-section'><i class='fa-solid fa-map-location-dot mr-2'/> Venue Map</a>
+      </div>
+    </div>
+    <div class='absolute bottom-6 flex flex-col items-center justify-center text-white/70 animate-bounce'>
+      <span class='text-[10px] uppercase tracking-[0.2em] font-semibold mb-1'>Scroll down</span>
+      <i class='fa-solid fa-chevron-down'/>
+    </div>
+  </header>
+  <section class='py-20 px-4 max-w-6xl mx-auto text-center relative overflow-hidden'>
+    <div class='absolute right-0 top-0 w-64 h-64 opacity-5 pointer-events-none'><i class='fa-solid fa-circle-nodes text-9xl text-amber-900'/></div>
+    <div class='max-w-3xl mx-auto'>
+      <div class='flex justify-center mb-6'>
+        <div class='w-16 h-16 rounded-full bg-amber-50 border border-gold-bright flex items-center justify-center shadow-inner text-gold-dark text-2xl animate-float'><i class='fa-solid fa-bell'/></div>
+      </div>
+      <h3 class='font-cursive text-rose-800 text-3xl md:text-5xl mb-4'>Shubharambh</h3>
+      <h2 class='font-serif-luxury text-3xl md:text-5xl text-amber-950 font-bold mb-6 tracking-wide'>The Holy Union</h2>
+      <p class='text-base md:text-lg text-stone-700 leading-relaxed font-sans-modern max-w-2xl mx-auto mb-8'>We invite you to share our joy as we pledge our vows at Srilakshmi Mahal A/C, Trichy. We seek your warm presence and blessings.</p>
+      <div class='flex justify-center items-center gap-3'><span class='h-[1px] bg-gold-dark/40 w-16'/><span class='text-gold-dark'><i class='fa-solid fa-om text-sm'/></span><span class='h-[1px] bg-gold-dark/40 w-16'/></div>
+    </div>
+  </section>
+  <section class='bg-maroon-gradient text-white py-16 px-4 relative overflow-hidden'>
+    <div class='absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-maroon-light/20 via-transparent to-transparent pointer-events-none'/>
+    <div class='max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 relative z-10'>
+      <div class='w-full lg:w-5/12 space-y-6'>
+        <div class='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-bright/10 border border-gold-bright/30 text-gold-bright text-xs font-semibold uppercase tracking-widest'><i class='fa-solid fa-video animate-pulse'/> Divine Atmosphere</div>
+        <h2 class='font-serif-luxury text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide leading-tight'>Celebrating in Trichy</h2>
+        <p class='text-stone-300 text-sm md:text-base leading-relaxed'>Join us for a beautiful celebration at Srilakshmi Mahal A/C, one of Trichy&#39;s premier wedding venues.</p>
+      </div>
+      <div class='w-full lg:w-7/12'>
+        <div class='relative bg-black rounded-3xl overflow-hidden border-4 border-gold-bright/40 shadow-2xl aspect-video'>
+          <iframe allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen='allowfullscreen' class='absolute inset-0 w-full h-full object-cover' frameborder='0' src='https://www.youtube.com/embed/dVtcNTlNN6g?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=dVtcNTlNN6g&amp;controls=0&amp;rel=0&amp;playsinline=1&amp;modestbranding=1' title='Srirangam Temple Aerial View'/>
+          <div class='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none'/>
+          <div class='absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10'><span class='w-2.5 h-2.5 rounded-full bg-red-500 animate-ping'/><span class='text-[10px] text-white uppercase font-bold tracking-widest'>Drone View</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class='py-20 px-4 max-w-5xl mx-auto'>
+    <div class='text-center mb-16'><h3 class='font-cursive text-rose-800 text-3xl md:text-4xl'>The Journey of Hearts</h3><h2 class='font-serif-luxury text-3xl md:text-5xl text-amber-950 font-bold tracking-wide mt-2'>How We Met</h2><div class='h-1 bg-gold-dark w-16 mx-auto mt-4 rounded-full'/></div>
+    <div class='relative border-l-2 border-amber-800/20 md:border-l-0 md:before:absolute md:before:left-1/2 md:before:top-0 md:before:bottom-0 md:before:w-0.5 md:before:bg-amber-800/20 space-y-12'>
+      <div class='relative flex flex-col md:flex-row md:justify-between items-center md:items-start group'>
+        <div class='absolute -left-1.5 md:left-1/2 md:-translate-x-1/2 top-1.5 w-4 h-4 rounded-full bg-gold-bright border-4 border-cream-warm group-hover:scale-125 transition-transform duration-300 z-10'/>
+        <div class='w-full md:w-[45%] pl-6 md:pl-0 md:text-right'><span class='inline-block text-gold-dark font-serif-luxury font-bold text-lg md:text-xl mb-1'>June 2024</span><h4 class='font-serif-luxury text-xl text-amber-950 font-bold mb-2'>First Coffee &amp; Endless Conversations</h4><p class='text-stone-600 text-sm leading-relaxed'>It started with a simple meeting in Chennai. One filter coffee turned into a four-hour long conversation.</p></div>
+        <div class='hidden md:block w-[45%]'/>
+      </div>
+      <div class='relative flex flex-col md:flex-row-reverse md:justify-between items-center md:items-start group'>
+        <div class='absolute -left-1.5 md:left-1/2 md:-translate-x-1/2 top-1.5 w-4 h-4 rounded-full bg-gold-bright border-4 border-cream-warm group-hover:scale-125 transition-transform duration-300 z-10'/>
+        <div class='w-full md:w-[45%] pl-6 md:pl-0'><span class='inline-block text-gold-dark font-serif-luxury font-bold text-lg md:text-xl mb-1'>November 2024</span><h4 class='font-serif-luxury text-xl text-amber-950 font-bold mb-2'>The Proposal</h4><p class='text-stone-600 text-sm leading-relaxed'>On an auspicious day, Ram popped the question. Arathi happily said Yes!</p></div>
+        <div class='hidden md:block w-[45%]'/>
+      </div>
+      <div class='relative flex flex-col md:flex-row md:justify-between items-center md:items-start group'>
+        <div class='absolute -left-1.5 md:left-1/2 md:-translate-x-1/2 top-1.5 w-4 h-4 rounded-full bg-gold-bright border-4 border-cream-warm group-hover:scale-125 transition-transform duration-300 z-10'/>
+        <div class='w-full md:w-[45%] pl-6 md:pl-0 md:text-right'><span class='inline-block text-gold-dark font-serif-luxury font-bold text-lg md:text-xl mb-1'>Today &amp; Beyond</span><h4 class='font-serif-luxury text-xl text-amber-950 font-bold mb-2'>Counting Days to the Muhurtham</h4><p class='text-stone-600 text-sm leading-relaxed'>And now, we prepare to bind our lives together forever in front of fire, family, and divine grace.</p></div>
+        <div class='hidden md:block w-[45%]'/>
+      </div>
+    </div>
+  </section>
+  <section class='py-20 px-4 bg-amber-50/50 border-y border-amber-900/10' id='venue-section'>
+    <div class='max-w-6xl mx-auto'>
+      <div class='text-center mb-16'><h3 class='font-cursive text-rose-800 text-3xl md:text-4xl'>Where &amp; When</h3><h2 class='font-serif-luxury text-3xl md:text-5xl text-amber-950 font-bold tracking-wide mt-2'>Wedding Schedule</h2><div class='h-1 bg-gold-dark w-16 mx-auto mt-4 rounded-full'/></div>
+      <div class='grid md:grid-cols-2 gap-8 mb-16'>
+        <div class='bg-white rounded-2xl border border-amber-900/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1'>
+          <div class='bg-maroon-gradient text-white p-6 text-center relative'><div class='absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-gold-bright/30 m-2'/><div class='absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-gold-bright/30 m-2'/><span class='text-xs uppercase tracking-widest text-gold-bright font-bold'>Reception</span><h3 class='font-serif-luxury text-2xl md:text-3xl font-bold mt-1'>Grand Reception</h3></div>
+          <div class='p-8 space-y-6 flex-grow'>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-regular fa-calendar-days'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Saturday, August 29, 2026</h4><p class='text-xs text-stone-500'>Reception &amp; Banquet Dinner: 6:30 PM Onwards</p></div></div>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-solid fa-hotel'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Srilakshmi Mahal A/C</h4><p class='text-xs text-stone-500 font-medium'>1, Dindigul Road, Pirattiyur, Tiruchirappalli, Tamil Nadu 620009</p></div></div>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-solid fa-shirt'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Event Attire</h4><p class='text-xs text-stone-500'>Traditional / Ethnic Festive Wear.</p></div></div>
+          </div>
+          <div class='p-6 bg-stone-50 border-t border-stone-100'><a class='text-xs font-bold uppercase tracking-wider text-amber-900 hover:text-rose-800 flex items-center justify-center gap-1.5 transition-colors' href='https://www.google.com/maps/dir/?api=1&amp;destination=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009' target='_blank'>Map Directions <i class='fa-solid fa-chevron-right text-[10px]'/></a></div>
+        </div>
+        <div class='bg-white rounded-2xl border border-amber-900/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1'>
+          <div class='bg-maroon-gradient text-white p-6 text-center relative'><div class='absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-gold-bright/30 m-2'/><div class='absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-gold-bright/30 m-2'/><span class='text-xs uppercase tracking-widest text-gold-bright font-bold'>The Auspicious Hour</span><h3 class='font-serif-luxury text-2xl md:text-3xl font-bold mt-1'>Sacred Muhurtham</h3></div>
+          <div class='p-8 space-y-6 flex-grow'>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-regular fa-calendar-days'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Sunday, August 30, 2026</h4><p class='text-xs text-stone-500'>Auspicious Muhurtham: 9:00 AM - 10:30 AM IST</p></div></div>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-solid fa-hotel'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Srilakshmi Mahal A/C</h4><p class='text-xs text-stone-500 font-medium'>1, Dindigul Road, Pirattiyur, Tiruchirappalli, Tamil Nadu 620009</p></div></div>
+            <div class='flex items-start gap-4'><div class='w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-800 shrink-0'><i class='fa-solid fa-shirt'/></div><div><h4 class='font-bold text-amber-950 text-sm md:text-base'>Event Attire</h4><p class='text-xs text-stone-500'>Traditional South Indian: Veshti &amp; Angavastram for men, Silk Saree for women.</p></div></div>
+          </div>
+          <div class='p-6 bg-stone-50 border-t border-stone-100'><a class='text-xs font-bold uppercase tracking-wider text-amber-900 hover:text-rose-800 flex items-center justify-center gap-1.5 transition-colors' href='https://www.google.com/maps/dir/?api=1&amp;destination=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009' target='_blank'>Map Directions <i class='fa-solid fa-chevron-right text-[10px]'/></a></div>
+        </div>
+      </div>
+      <div class='bg-white rounded-3xl p-6 border border-amber-900/10 shadow-xl grid lg:grid-cols-12 gap-8 items-center'>
+        <div class='lg:col-span-7 h-[300px] md:h-[400px] rounded-2xl overflow-hidden border border-stone-200'>
+          <iframe allowfullscreen='allowfullscreen' class='w-full h-full border-0' frameborder='0' loading='lazy' referrerpolicy='no-referrer-when-downgrade' src='https://maps.google.com/maps?q=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed'/>
+        </div>
+        <div class='lg:col-span-5 space-y-6'>
+          <h3 class='font-serif-luxury text-2xl text-amber-950 font-bold'>Easy Travel Assistants</h3>
+          <p class='text-sm text-stone-600'>We want to make your journey to our wedding as simple and stress-free as possible.</p>
+            <div class='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+            <a class='flex items-center gap-3 bg-rose-800 hover:bg-rose-900 text-white p-3.5 rounded-xl text-sm font-semibold shadow-md transition-all hover:scale-[1.02]' href='https://www.google.com/maps/dir/?api=1&amp;destination=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009' target='_blank'><div class='w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0'><i class='fa-solid fa-diamond-turn-right'/></div><span>Google Maps</span></a>
+            <a class='flex items-center gap-3 bg-yellow-500 hover:bg-yellow-600 text-amber-950 p-3.5 rounded-xl text-sm font-semibold shadow-md transition-all hover:scale-[1.02]' href='https://www.olacabs.com/' target='_blank'><div class='w-8 h-8 rounded-full bg-black/15 flex items-center justify-center text-amber-950 shrink-0'><i class='fa-solid fa-car'/></div><span>Book Ola</span></a>
+            <a class='flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white p-3.5 rounded-xl text-sm font-semibold shadow-md transition-all hover:scale-[1.02]' href='https://www.rapido.bike/' target='_blank'><div class='w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0'><i class='fa-solid fa-motorcycle'/></div><span>Book Rapido</span></a>
+            <a class='flex items-center gap-3 bg-black hover:bg-stone-900 text-white p-3.5 rounded-xl text-sm font-semibold shadow-md transition-all hover:scale-[1.02]' href='https://m.uber.com/ul/?action=setPickup&amp;dropoff[latitude]=10.7905&amp;dropoff[longitude]=78.6822&amp;dropoff[nickname]=Srilakshmi+Mahal+Trichy' target='_blank'><div class='w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0'><i class='fa-brands fa-uber'/></div><span>Book Uber</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class='py-20 px-4 bg-cream-warm'>
+    <div class='max-w-5xl mx-auto'>
+      <div class='text-center mb-12'><span class='inline-block text-gold-dark text-xs uppercase tracking-widest font-bold bg-amber-50 px-3 py-1 rounded-full border border-gold-bright/30'>Local Travel Tips</span><h2 class='font-serif-luxury text-3xl md:text-5xl text-amber-950 font-bold tracking-wide mt-2'>Trichy Travel Guide</h2><p class='text-sm text-stone-500 mt-2'>Curated tourist &amp; food recommendations for our out-of-town guests</p><div class='h-1 bg-gold-dark w-16 mx-auto mt-4 rounded-full'/></div>
+      <div class='bg-white rounded-3xl border border-amber-900/10 shadow-2xl overflow-hidden'>
+        <div class='flex overflow-x-auto border-b border-stone-200 bg-stone-50 md:grid md:grid-cols-4' id='tabs-container'>
+          <button class='tab-btn py-4 px-6 text-center text-sm font-semibold tracking-wider uppercase border-b-2 border-rose-800 text-rose-800 bg-white min-w-[150px] md:min-w-0 transition-all cursor-pointer' data-tab='tab-temple'><i class='fa-solid fa-gopuram mr-2'/> Temple &amp; Dress</button>
+          <button class='tab-btn py-4 px-6 text-center text-sm font-semibold tracking-wider uppercase border-b-2 border-transparent text-stone-500 hover:text-rose-800 min-w-[150px] md:min-w-0 transition-all cursor-pointer' data-tab='tab-food'><i class='fa-solid fa-mug-hot mr-2'/> Trichy Food</button>
+          <button class='tab-btn py-4 px-6 text-center text-sm font-semibold tracking-wider uppercase border-b-2 border-transparent text-stone-500 hover:text-rose-800 min-w-[150px] md:min-w-0 transition-all cursor-pointer' data-tab='tab-attractions'><i class='fa-solid fa-map-location mr-2'/> Nearby Spots</button>
+          <button class='tab-btn py-4 px-6 text-center text-sm font-semibold tracking-wider uppercase border-b-2 border-transparent text-stone-500 hover:text-rose-800 min-w-[150px] md:min-w-0 transition-all cursor-pointer' data-tab='tab-weather'><i class='fa-solid fa-cloud-sun-rain mr-2'/> Helper Info</button>
+        </div>
+        <div class='p-8'>
+          <div class='tab-content space-y-6' id='tab-temple' style='display: block;'>
+            <div class='grid md:grid-cols-12 gap-6 items-center'>
+              <div class='md:col-span-8 space-y-4'><h3 class='font-serif-luxury text-2xl text-amber-950 font-bold'>Temple Guidelines &amp; Auspicious Darshan</h3><p class='text-sm text-stone-600 leading-relaxed'>Trichy has many sacred temples. If you plan to visit during your stay, please note:</p><ul class='text-sm text-stone-600 space-y-2 pl-4 list-disc'><li><strong>Strict Dress Code:</strong> Men must wear traditional veshti (dhoti). Women must wear sarees, half-sarees, or churidars with dupatta.</li><li><strong>Footwear:</strong> Footwear stands are available outside each temple.</li><li><strong>Best Visiting Hours:</strong> Early morning (6:00 AM - 8:00 AM) or evening (6:00 PM - 8:30 PM).</li></ul></div>
+              <div class='md:col-span-4 bg-amber-50 p-6 rounded-2xl border border-gold-bright/20 space-y-3'><div class='text-center text-gold-dark text-3xl'><i class='fa-solid fa-circle-info'/></div><h4 class='font-bold text-center text-amber-950 text-sm'>Pro Tip!</h4><p class='text-xs text-stone-500 text-center leading-relaxed'>Visit Rockfort Temple early morning for the best experience and cooler weather.</p></div>
+            </div>
+          </div>
+          <div class='tab-content space-y-6' id='tab-food' style='display: none;'>
+            <h3 class='font-serif-luxury text-2xl text-amber-950 font-bold'>A Culinary Experience in Trichy</h3><p class='text-sm text-stone-600 leading-relaxed'>Trichy offers delicious, authentic South Indian vegetarian delicacies.</p>
+            <div class='grid md:grid-cols-3 gap-6'>
+              <div class='border border-stone-100 p-5 rounded-xl bg-stone-50/50'><div class='text-amber-800 text-xl mb-2'><i class='fa-solid fa-mug-hot'/></div><h4 class='font-bold text-amber-950 text-sm mb-1'>Trichy Filter Coffee</h4><p class='text-xs text-stone-500'>Served bubbling hot in traditional brass tumblers and dabarahs.</p></div>
+              <div class='border border-stone-100 p-5 rounded-xl bg-stone-50/50'><div class='text-amber-800 text-xl mb-2'><i class='fa-solid fa-cookie'/></div><h4 class='font-bold text-amber-950 text-sm mb-1'>Traditional Sweets</h4><p class='text-xs text-stone-500'>Enjoy rich ghee laddus and other South Indian sweets.</p></div>
+              <div class='border border-stone-100 p-5 rounded-xl bg-stone-50/50'><div class='text-amber-800 text-xl mb-2'><i class='fa-solid fa-leaf'/></div><h4 class='font-bold text-amber-950 text-sm mb-1'>Elai Saapaadu (Leaf Meal)</h4><p class='text-xs text-stone-500'>Enjoy a traditional feast served on fresh banana leaves.</p></div>
+            </div>
+          </div>
+          <div class='tab-content space-y-6' id='tab-attractions' style='display: none;'>
+            <h3 class='font-serif-luxury text-2xl text-amber-950 font-bold'>Unmissable Attractions Around Trichy</h3><p class='text-sm text-stone-600'>If you have a half-day to spare, explore these local historical wonders:</p>
+            <div class='space-y-4'>
+              <div class='flex gap-4 items-start pb-4 border-b border-stone-100'><span class='bg-rose-50 text-rose-800 p-2.5 rounded-lg font-bold text-sm shrink-0'>01</span><div><h4 class='font-bold text-amber-950 text-sm'>Rockfort Uchchi Pillayar Temple</h4><p class='text-xs text-stone-500'>A majestic temple carved on an ancient 83-meter high rock.</p></div></div>
+              <div class='flex gap-4 items-start pb-4 border-b border-stone-100'><span class='bg-rose-50 text-rose-800 p-2.5 rounded-lg font-bold text-sm shrink-0'>02</span><div><h4 class='font-bold text-amber-950 text-sm'>Srirangam Temple</h4><p class='text-xs text-stone-500'>The largest active Hindu temple complex in the world.</p></div></div>
+              <div class='flex gap-4 items-start'><span class='bg-rose-50 text-rose-800 p-2.5 rounded-lg font-bold text-sm shrink-0'>03</span><div><h4 class='font-bold text-amber-950 text-sm'>Kallanai Dam (Grand Anicut)</h4><p class='text-xs text-stone-500'>Built by the Chola King Karikalan in the 2nd century AD.</p></div></div>
+            </div>
+          </div>
+          <div class='tab-content space-y-6' id='tab-weather' style='display: none;'>
+            <h3 class='font-serif-luxury text-2xl text-amber-950 font-bold'>Climate &amp; Packing Information</h3><p class='text-sm text-stone-600 leading-relaxed'>Key weather and logistics advice for comfortable travel:</p>
+            <div class='grid md:grid-cols-2 gap-6'>
+              <div class='bg-amber-50/50 p-6 rounded-2xl border border-stone-100 space-y-2'><h4 class='font-bold text-amber-950 text-sm'><i class='fa-solid fa-temperature-half text-rose-800 mr-1.5'/> Weather Forecast</h4><p class='text-xs text-stone-600 leading-relaxed'>Daytime temperatures in August range from 30&#176;C to 35&#176;C, cooling down to 24&#176;C in the evenings.</p></div>
+              <div class='bg-amber-50/50 p-6 rounded-2xl border border-stone-100 space-y-2'><h4 class='font-bold text-amber-950 text-sm'><i class='fa-solid fa-suitcase text-rose-800 mr-1.5'/> What to Pack</h4><p class='text-xs text-stone-600 leading-relaxed'>Light cotton clothing for sightseeing. Carry sunglasses, sunscreen, and an umbrella.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class='py-20 px-4 bg-maroon-gradient text-white relative' id='rsvp-section'>
+    <div class='absolute inset-x-0 top-0 h-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold-bright/35 via-transparent to-transparent pointer-events-none'/>
+    <div class='max-w-4xl mx-auto relative z-10'>
+      <div class='text-center mb-12'><span class='inline-block text-gold-bright text-xs uppercase tracking-widest font-bold border border-gold-bright/30 px-3 py-1 rounded-full bg-white/5 mb-3'>Join Our Celebration</span><h2 class='font-serif-luxury text-3xl md:text-5xl font-bold tracking-wide'>Kindly RSVP</h2><p class='text-stone-300 text-sm mt-2 max-w-lg mx-auto'>Please respond by August 15, 2026. On submitting, you can download a personalized Digital Entry Pass.</p><div class='h-0.5 bg-gold-bright/40 w-16 mx-auto mt-4'/></div>
+      <div class='bg-white text-stone-800 rounded-3xl p-6 md:p-10 shadow-2xl border-2 border-gold-bright/25'>
+        <iframe id='hidden_iframe' name='hidden_iframe' onload='if(submitted) { handleRSVPSuccess(); }' style='display:none;'/>
+        <form action='https://docs.google.com/forms/d/e/1FAIpQLSfQA58Vjdu8CZOP1yovKaI8EqXxnMDSutYp3ENaNTt6yxjbEQ/formResponse' class='space-y-6' id='wedding-rsvp-form' method='POST' onsubmit='return submitRSVPForm(event)' target='hidden_iframe'>
+          <div class='grid md:grid-cols-2 gap-6'>
+            <div><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2' for='guest-name'>Your Full Name</label><div class='relative'><span class='absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400'><i class='fa-regular fa-user'/></span><input class='w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-rose-800 focus:ring-1 focus:ring-rose-800 transition-colors' id='guest-name' name='entry.267115105' placeholder='Enter your name' required='required' type='text'/></div></div>
+            <div><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2' for='guest-contact'>WhatsApp Number / Email</label><div class='relative'><span class='absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400'><i class='fa-solid fa-phone'/></span><input class='w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-rose-800 focus:ring-1 focus:ring-rose-800 transition-colors' id='guest-contact' name='entry.1311626288' placeholder='For sending updates' required='required' type='text'/></div></div>
+            <div><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2' for='guest-attendance'>Will You Attend?</label><div class='relative'><span class='absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400'><i class='fa-regular fa-circle-check'/></span><select class='w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-rose-800 focus:ring-1 focus:ring-rose-800 transition-colors appearance-none' id='guest-attendance' name='entry.1204992965' required='required'><option value='Yes, Joyfully Attending!'>Yes, Joyfully Attending!</option><option value='Regretfully Declining'>Regretfully Declining</option><option value='Still Deciding'>Still Deciding</option></select><span class='absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-stone-500'><i class='fa-solid fa-chevron-down text-xs'/></span></div></div>
+            <div><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2' for='guest-count'>Number of Guests</label><div class='relative'><span class='absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400'><i class='fa-solid fa-users'/></span><select class='w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-rose-800 focus:ring-1 focus:ring-rose-800 transition-colors appearance-none' id='guest-count' name='entry.1904755674'><option value='1'>1 Person</option><option value='2'>2 Persons</option><option value='3'>3 Persons</option><option value='4'>4 Persons</option><option value='5+'>5+ Persons</option></select><span class='absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-stone-500'><i class='fa-solid fa-chevron-down text-xs'/></span></div></div>
+            <div class='md:col-span-2'><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2'>You are a guest of...</label><div class='grid grid-cols-3 gap-3'><label class='border border-stone-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:bg-stone-50 focus-within:ring-1 focus-within:ring-rose-800'><input checked='checked' class='text-rose-800 focus:ring-rose-800' name='entry.1464274850' type='radio' value='Ram'/><span class='text-xs font-medium text-stone-700'>Ram</span></label><label class='border border-stone-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:bg-stone-50 focus-within:ring-1 focus-within:ring-rose-800'><input class='text-rose-800 focus:ring-rose-800' name='entry.1464274850' type='radio' value='Arathi'/><span class='text-xs font-medium text-stone-700'>Arathi</span></label><label class='border border-stone-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:bg-stone-50 focus-within:ring-1 focus-within:ring-rose-800'><input class='text-rose-800 focus:ring-rose-800' name='entry.1464274850' type='radio' value='Both'/><span class='text-xs font-medium text-stone-700'>Both</span></label></div></div>
+            <div class='md:col-span-2'><label class='block text-xs font-bold uppercase tracking-wider text-amber-950 mb-2' for='guest-blessing'>Blessings &amp; Wishes</label><textarea class='w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-rose-800 focus:ring-1 focus:ring-rose-800 transition-colors resize-none' id='guest-blessing' name='entry.544983026' placeholder='Type a blessing...' rows='3'/></div>
+          </div>
+          <button class='w-full bg-gold-button text-maroon-deep font-bold py-4 rounded-xl text-sm md:text-base tracking-wider uppercase shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex justify-center items-center gap-2' type='submit'><i class='fa-solid fa-paper-plane'/> Submit RSVP &amp; Generate Pass</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer class='pt-12 pb-16 bg-[#1A0306] text-stone-400 border-t border-gold-bright/20 text-center px-4'>
+    <div class='max-w-2xl mx-auto space-y-6'><h2 class='font-cursive text-gold-gradient text-4xl md:text-5xl leading-tight font-bold'>Ram &amp; Arathi</h2><p class='text-xs md:text-sm tracking-[0.2em] uppercase text-amber-200'>#ArathiRamSacredWedding &#8226; Trichy 2026</p><p class='text-xs md:text-sm tracking-[0.2em] uppercase text-amber-200'>Thank you for your presence</p><div class='flex justify-center items-center gap-2 text-gold-bright/40'><span class='h-px bg-gold-bright/20 w-12'/><i class='fa-solid fa-om text-xs'/><span class='h-px bg-gold-bright/20 w-12'/></div><p class='text-xs text-stone-500 leading-relaxed'>Made with love &amp; devotion. &#169; 2026 Ram &amp; Arathi Wedding.</p></div>
+  </footer>
+  <div class='fixed inset-0 z-[1000000] items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto' id='pass-modal' style='display: none;'>
+    <div class='bg-white text-stone-900 rounded-3xl w-full max-w-lg shadow-2xl border border-gold-bright/35 flex flex-col my-8'>
+      <div class='p-6 border-b border-stone-100 flex justify-between items-center bg-stone-50 rounded-t-3xl'>
+        <div><h3 class='font-serif-luxury text-lg text-amber-950 font-bold flex items-center gap-1.5'><i class='fa-solid fa-circle-check text-emerald-600'/> RSVP Confirmed!</h3><p class='text-xs text-stone-500'>Your custom digital pass is generated below.</p></div>
+        <button class='w-8 h-8 rounded-full hover:bg-stone-200 flex items-center justify-center text-stone-500 cursor-pointer' id='modal-close-btn'><i class='fa-solid fa-xmark text-lg'/></button>
+      </div>
+      <div class='p-6 flex flex-col items-center justify-center bg-stone-100 flex-grow'>
+        <canvas class='hidden' height='900' id='digital-pass-canvas' width='600'/>
+        <div class='relative w-full max-w-[340px] aspect-[2/3] bg-maroon-gradient border-4 border-gold-bright rounded-2xl shadow-2xl p-6 flex flex-col justify-between text-white overflow-hidden text-center' id='card-preview-container'>
+          <div class='absolute inset-0 opacity-15 pointer-events-none flex items-center justify-center'><i class='fa-solid fa-circle-nodes text-[250px] text-amber-200 animate-spin-slow'/></div>
+          <div class='absolute top-2 left-2 right-2 border border-gold-bright/30 h-10 rounded-t-lg pointer-events-none'/>
+          <div class='absolute bottom-2 left-2 right-2 border border-gold-bright/30 h-10 rounded-b-lg pointer-events-none'/>
+          <div class='relative z-10 flex flex-col items-center pt-2'>
+            <span class='text-[9px] uppercase tracking-[0.25em] text-gold-bright font-bold'>Official Wedding Pass</span>
+            <h4 class='font-cursive text-gold-gradient text-3xl font-bold mt-1'>Ram &amp; Arathi</h4>
+            <div class='h-0.5 bg-gold-bright/40 w-16 my-1.5'/>
+            <p class='text-[8px] uppercase tracking-widest text-amber-200'>Srilakshmi Mahal &#8226; Aug 29-30, 2026</p>
+          </div>
+          <div class='relative z-10 my-4 py-2 border-y border-white/10'>
+            <span class='text-[8px] uppercase text-stone-300 tracking-wider'>Honored Guest</span>
+            <h5 class='font-serif-luxury text-xl font-bold text-gold-gradient tracking-wide mt-0.5' id='preview-guest-name'>Guest Name</h5>
+            <div class='flex justify-center items-center gap-3 mt-1.5'>
+              <span class='text-[9px] bg-white/15 px-2 py-0.5 rounded-full font-semibold' id='preview-guest-count'>Admit: 1 Person</span>
+              <span class='text-[9px] bg-white/15 px-2 py-0.5 rounded-full font-semibold' id='preview-guest-rel'>Groom Guest</span>
+            </div>
+          </div>
+          <div class='relative z-10 px-2 max-h-[70px] overflow-hidden text-stone-200 italic text-[11px] leading-relaxed'>&quot;<span id='preview-guest-blessing'>Thank you for inviting us!</span>&quot;</div>
+          <div class='relative z-10 flex flex-col items-center pb-2'>
+            <div class='w-16 h-16 bg-white p-1 rounded-md shadow-md mb-2 flex items-center justify-center'>
+              <img alt='Location QR Code' class='w-full h-full' id='qr-code-img' src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https://www.google.com/maps/dir/?api=1&amp;destination=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009'/>
+            </div>
+            <p class='text-[7px] text-stone-400 uppercase tracking-widest'>Scan for venue map</p>
+          </div>
+        </div>
+        <p class='text-xs text-stone-500 mt-4 text-center'><i class='fa-solid fa-mobile-screen-button'/> Screenshot this pass, or click the download button below.</p>
+      </div>
+      <div class='p-6 bg-stone-50 border-t border-stone-100 flex flex-col sm:flex-row gap-3 rounded-b-3xl'>
+        <button class='flex-1 bg-amber-800 hover:bg-amber-900 text-white font-bold py-3 px-4 rounded-xl text-sm tracking-wider uppercase shadow flex items-center justify-center gap-2 cursor-pointer transition-colors' onclick='downloadPassImage()'><i class='fa-solid fa-download'/> Download Pass</button>
+        <a class='flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm tracking-wider uppercase shadow flex items-center justify-center gap-2 transition-colors' href='#' id='whatsapp-share-btn' target='_blank'><i class='fa-brands fa-whatsapp text-lg'/> Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<b:section class='main' id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showAuthor'>true</b:widget-setting>
+      <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:loop values='data:posts' var='post'/></b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+    <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+    <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+    <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+    <b:includable id='googlePlusShare'>
+</b:includable>
+    <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+    <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+    <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+    <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+    <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+    <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+    <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+    <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <!-- LINT.IfChange -->
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
+</b:includable>
+  </b:widget>
+</b:section>
+<script type='text/javascript'>
+//<![CDATA[
+var audio = null; var player = null; var youtubeReady = false; var isPlaying = false; var shouldPlayMusic = true; var submitted = false;
+document.addEventListener('DOMContentLoaded', function() {
+  loadYouTubeAPI();
+  var musicBtns = document.querySelectorAll('.music-btn');
+  musicBtns.forEach(function(btn) { btn.addEventListener('click', function(e) { e.preventDefault(); toggleAudio(); }); });
+  registerMusicAutoplayFallback();
+  initTabs(); initModal(); startCountdown(); initPetals(); animatePetals();
+});
+function loadYouTubeAPI() {
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+}
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtube-audio-player', {
+    height: '1',
+    width: '1',
+    videoId: 'OhDBfhbX5L4',
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      loop: 1,
+      playlist: 'OhDBfhbX5L4',
+      modestbranding: 1,
+      rel: 0,
+      iv_load_policy: 3,
+      playsinline: 1
+    },
+    events: {
+      onReady: function() { youtubeReady = true; if (shouldPlayMusic) { startMusic(); } },
+      onStateChange: function(event) {
+        if (event.data === YT.PlayerState.PLAYING) { updateMusicUI(true); isPlaying = true; }
+        else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) { updateMusicUI(false); isPlaying = false; }
+      }
+    }
+  });
+}
+function startMusic() {
+  shouldPlayMusic = true;
+  if (!player || !youtubeReady) { return; }
+  try { player.playVideo(); } catch (e) { updateMusicUI(false); }
+}
+function registerMusicAutoplayFallback() {
+  var events = ['click', 'touchstart', 'keydown', 'scroll'];
+  var retryMusic = function(e) {
+    if (e.target && e.target.closest && e.target.closest('.music-btn')) { return; }
+    if (!isPlaying) { startMusic(); }
+    events.forEach(function(eventName) { document.removeEventListener(eventName, retryMusic); });
+  };
+  events.forEach(function(eventName) { document.addEventListener(eventName, retryMusic, { passive: true }); });
+}
+function toggleAudio() {
+  if (!player || !youtubeReady) { shouldPlayMusic = true; updateMusicUI(true); return; }
+  if (isPlaying) { shouldPlayMusic = false; player.pauseVideo(); }
+  else { startMusic(); }
+}
+function updateMusicUI(playing) {
+  var musicIcon = document.querySelector('.music-icon'); var musicIndicator = document.querySelector('.music-indicator');
+  if (musicIcon) { musicIcon.className = playing ? 'fa-solid fa-pause text-lg md:text-xl' : 'fa-solid fa-music text-lg md:text-xl'; }
+  if (musicIndicator) { musicIndicator.style.opacity = playing ? '1' : '0'; musicIndicator.style.transform = playing ? 'translateX(0px)' : 'translateX(-10px)'; }
+}
+function initTabs() {
+  var tabContainer = document.getElementById('tabs-container'); if (!tabContainer) return;
+  var tabBtns = tabContainer.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function(btn) { btn.addEventListener('click', function() { var tabId = this.getAttribute('data-tab'); switchTab(tabId); }); });
+  switchTab('tab-temple');
+}
+function switchTab(tabId) {
+  var tabContainer = document.getElementById('tabs-container'); if (!tabContainer) return;
+  var contents = tabContainer.parentNode.querySelectorAll('.tab-content');
+  contents.forEach(function(content) { content.style.display = 'none'; });
+  var btns = tabContainer.querySelectorAll('.tab-btn');
+  btns.forEach(function(b) { b.classList.remove('border-rose-800', 'text-rose-800', 'bg-white'); b.classList.add('border-transparent', 'text-stone-500'); });
+  var targetContent = document.getElementById(tabId); if (targetContent) { targetContent.style.display = 'block'; }
+  btns.forEach(function(b) { if (b.getAttribute('data-tab') === tabId) { b.classList.remove('border-transparent', 'text-stone-500'); b.classList.add('border-rose-800', 'text-rose-800', 'bg-white'); } });
+}
+function initModal() {
+  var modalCloseBtn = document.getElementById('modal-close-btn'); var modal = document.getElementById('pass-modal');
+  if (modalCloseBtn) { modalCloseBtn.addEventListener('click', function() { closeModal(); }); }
+  if (modal) { modal.addEventListener('click', function(e) { if (e.target === modal) { closeModal(); } }); }
+}
+function showModal() { var modal = document.getElementById('pass-modal'); if (modal) { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; } }
+function closeModal() { var modal = document.getElementById('pass-modal'); if (modal) { modal.style.display = 'none'; document.body.style.overflow = 'auto'; } }
+function handleRSVPSuccess() { console.log('RSVP submitted successfully'); }
+function submitRSVPForm(event) {
+  event.preventDefault();
+  var guestName = document.getElementById('guest-name').value.trim();
+  var count = document.getElementById('guest-count').value;
+  var blessing = document.getElementById('guest-blessing').value.trim() || 'Sending lots of love and prayers!';
+  var relationEls = document.getElementsByName('entry.1464274850'); var relation = 'Honored Guest';
+  for (var i = 0; i < relationEls.length; i++) { if (relationEls[i].checked) { relation = relationEls[i].value === 'Ram' ? 'Groom Guest' : relationEls[i].value === 'Arathi' ? 'Bride Guest' : 'Family Friend'; break; } }
+  document.getElementById('preview-guest-name').innerText = guestName;
+  document.getElementById('preview-guest-count').innerText = 'Admit: ' + count + ' ' + (parseInt(count) === 1 ? 'Person' : 'People');
+  document.getElementById('preview-guest-rel').innerText = relation;
+  document.getElementById('preview-guest-blessing').innerText = blessing;
+  var whatsappText = encodeURIComponent('Hi Ram & Arathi! ??\n\nI have confirmed my RSVP for your wedding in Trichy.\n\n?? Guest: ' + guestName + '\n?? Guests: ' + count + '\n? Blessings: "' + blessing + '"\n\nExcited for the celebration!');
+  document.getElementById('whatsapp-share-btn').href = 'https://api.whatsapp.com/send?text=' + whatsappText;
+  renderCanvasPass(guestName, count, relation, blessing);
+  setTimeout(function() { showModal(); }, 300);
+  submitted = true; event.target.submit(); return false;
+}
+function renderCanvasPass(name, count, relation, blessing) {
+  var canvas = document.getElementById('digital-pass-canvas'); var ctx = canvas.getContext('2d'); var width = canvas.width; var height = canvas.height;
+  var bgGrad = ctx.createLinearGradient(0, 0, width, height); bgGrad.addColorStop(0, '#4A0A13'); bgGrad.addColorStop(0.5, '#5D0E1A'); bgGrad.addColorStop(1, '#2E050A');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 12; ctx.strokeRect(20, 20, width - 40, height - 40);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#F3E5AB'; ctx.font = 'bold 18px Inter'; ctx.fillText('OFFICIAL WEDDING PASS', width / 2, 85);
+  ctx.font = 'italic 55px Georgia'; ctx.fillStyle = '#E6C687'; ctx.fillText('Ram & Arathi', width / 2, 160);
+  ctx.font = '300 15px Inter'; ctx.fillStyle = '#DFD6C3'; ctx.fillText('HONORED GUEST', width / 2, 300);
+  ctx.font = 'bold 36px Georgia'; ctx.fillStyle = '#FFFFFF'; ctx.fillText(name.toUpperCase(), width / 2, 355);
+  ctx.font = 'bold 15px Inter'; ctx.fillStyle = '#D4AF37'; ctx.fillText('ADMIT: ' + count + ' ' + (parseInt(count) === 1 ? 'PERSON' : 'PEOPLE'), width / 2, 420);
+  var qrImg = new Image(); qrImg.crossOrigin = 'anonymous';
+  qrImg.onload = function() { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(width / 2 - 50, height - 160, 100, 100); ctx.drawImage(qrImg, width / 2 - 45, height - 155, 90, 90); };
+  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/maps/dir/?api=1&destination=Srilakshmi+Mahal+A/C,+1,+Dindigul+Road,+Pirattiyur,+Tiruchirappalli,+Tamil+Nadu+620009';
+}
+function downloadPassImage() { var canvas = document.getElementById('digital-pass-canvas'); var dataURL = canvas.toDataURL('image/png'); var link = document.createElement('a'); link.download = 'Wedding_Pass_' + document.getElementById('preview-guest-name').innerText.replace(/\s+/g, '_') + '.png'; link.href = dataURL; document.body.appendChild(link); link.click(); document.body.removeChild(link); }
+function startCountdown() {
+  var weddingDate = new Date('August 30, 2026 09:00:00').getTime();
+  setInterval(function() {
+    var now = new Date().getTime(); var distance = weddingDate - now;
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24)); var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)); var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    var daysEl = document.querySelector('.countdown-days'); var hoursEl = document.querySelector('.countdown-hours');
+    var minutesEl = document.querySelector('.countdown-minutes'); var secondsEl = document.querySelector('.countdown-seconds');
+    if (daysEl) daysEl.innerText = days.toString().padStart(2, '0');
+    if (hoursEl) hoursEl.innerText = hours.toString().padStart(2, '0');
+    if (minutesEl) minutesEl.innerText = minutes.toString().padStart(2, '0');
+    if (secondsEl) secondsEl.innerText = seconds.toString().padStart(2, '0');
+  }, 1000);
+}
+var petalsCanvas = document.getElementById('petals-canvas'); var petalsCtx = petalsCanvas.getContext('2d'); var petalsArray = [];
+function resizePetalsCanvas() { if (petalsCanvas) { petalsCanvas.width = window.innerWidth; petalsCanvas.height = window.innerHeight; } }
+window.addEventListener('resize', resizePetalsCanvas); resizePetalsCanvas();
+function Petal() { this.x = Math.random() * petalsCanvas.width; this.y = Math.random() * -petalsCanvas.height; this.size = Math.random() * 8 + 5; this.speedX = Math.random() * 2 - 1; this.speedY = Math.random() * 1.5 + 1; this.angle = Math.random() * 360; this.spin = Math.random() * 2 - 1; this.color = 'rgba(' + (Math.floor(Math.random() * 40 + 215)) + ', ' + (Math.floor(Math.random() * 30 + 40)) + ', ' + (Math.floor(Math.random() * 30 + 60)) + ', ' + (Math.random() * 0.4 + 0.3) + ')'; }
+Petal.prototype.update = function() { this.y += this.speedY; this.x += this.speedX; this.angle += this.spin; if (this.y > petalsCanvas.height) { this.y = -20; this.x = Math.random() * petalsCanvas.width; } };
+Petal.prototype.draw = function() { petalsCtx.save(); petalsCtx.translate(this.x, this.y); petalsCtx.rotate(this.angle * Math.PI / 180); petalsCtx.fillStyle = this.color; petalsCtx.beginPath(); petalsCtx.ellipse(0, 0, this.size, this.size / 2, 0, 0, 2 * Math.PI); petalsCtx.fill(); petalsCtx.restore(); };
+function initPetals() { petalsArray = []; var numPetals = Math.min(60, window.innerWidth / 15); for (var i = 0; i < numPetals; i++) { petalsArray.push(new Petal()); } }
+function animatePetals() { if (petalsCtx && petalsCanvas) { petalsCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height); for (var i = 0; i < petalsArray.length; i++) { petalsArray[i].update(); petalsArray[i].draw(); } } requestAnimationFrame(animatePetals); }
+//]]>
+</script>
+</body>
+</html>
